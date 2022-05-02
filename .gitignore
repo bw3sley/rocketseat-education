@@ -1,0 +1,44 @@
+# Dependencies and generated output
+**/node_modules/
+**/venv/
+**/.venv/
+**/.next/
+**/.nuxt/
+**/.turbo/
+**/.cache/
+**/.pytest_cache/
+**/__pycache__/
+**/.terraform/
+**/.vercel/
+**/coverage/
+**/dist/
+**/build/
+!/cursos/apps-desktop-electron/build/
+**/.tanstack/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Local credentials and configuration
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/*.pem
+**/*.key
+
+# Generated datasets
+/pos-graduacao-tech-developer-360/estrategia-e-inovacao/busca-semantica-classificacao-dados/classificacao-dados/nearest-neighbor/train/
+/pos-graduacao-tech-developer-360/estrategia-e-inovacao/busca-semantica-classificacao-dados/classificacao-dados/nearest-neighbor/embeddings/
+**/chroma/
+/eventos/next-level-week/nlw-ia/node/tmp/
+
+# Challenges already published in their own repositories
+/formacoes/react-js-2022/to-do/
+/formacoes/react-js-2022/coffee-delivery/
+/formacoes/react-js-2022/ignite-shop/
+/formacoes/react-js-2022/github-blog/
+/formacoes/react-js-2022/book-wise/
+/formacoes/node-js-2023/daily-diet-api/
+/formacoes/node-js-2023/tasks-api/
+/formacoes/node-js-2023/mapeando-o-dominio/
