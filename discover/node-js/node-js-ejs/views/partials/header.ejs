@@ -1,0 +1,17 @@
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light p-2">
+        <a href="/" class="navbar-brand">EJS</a>
+        
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a href="/" class="nav-link">Início</a>
+            </li>
+    
+            <li class="nav-item">
+                <a href="/about" class="nav-link">Sobre</a>
+            </li>
+        </ul>
+    </nav>
+
+    <p class="text-muted py-2 mx-5">Página: <%= typeof page != "undefined" ? page: "Início" %></p>
+</header>

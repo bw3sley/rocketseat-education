@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("../partials/head"); %>
+
+<body>
+    <%- include("../partials/header") %>
+
+    <main>
+        <div class="jumbotron">
+            <h2>NodeJS com EJS</h2>
+            <p>Vamos aprender  a trabalhar com arquivos EJS.</p>
+            <p><%= subtitle %></p>
+        </div>
+
+        <ul class="mt-2">
+            <% qualities.forEach(quality => { %>
+                <li>
+                    <strong><%= quality.title %></strong> <%= quality.message %>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+
+    <%- include("../partials/footer") %>
+</body>
+</html>
