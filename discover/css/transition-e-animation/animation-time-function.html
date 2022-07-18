@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div {
+            width: 100px;
+            height: 50px;
+
+            background-color: blueviolet;
+
+            position: relative;
+
+            animation-name: example-linear;
+            animation-duration: 5s;
+            animation-delay: 2s;
+            /* animation-iteration-count: infinite; */
+            animation-fill-mode: both;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .linear {
+            animation-timing-function: linear;
+
+            margin-bottom: 8px;
+        }
+
+        .ease {
+            animation-timing-function: ease;
+            
+            margin-bottom: 8px;
+        }
+
+        .ease-in {
+            animation-timing-function: ease-in;
+
+            margin-bottom: 8px;
+        }
+
+        .ease-out {
+            animation-timing-function: ease-out;
+        
+            margin-bottom: 8px;
+        }
+
+        .ease-in-out {
+            animation-timing-function: ease-in-out;
+        
+            margin-bottom: 8px;
+        }
+
+        @keyframes example-linear {
+            from {
+                left: 0;
+            }
+
+            to {
+                left: calc(100% - 100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="linear">LINEAR</div>
+    <div class="ease">EASE</div>
+    <div class="ease-in">EASE-IN</div>
+    <div class="ease-out">EASE-OUT</div>
+    <div class="ease-in-out">EASE-IN-OUT</div>
+</body>
+</html>

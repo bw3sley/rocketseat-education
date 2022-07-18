@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            height: 100vh;
+        }
+
+        .line {
+            width: 100%;
+            height: 25px;
+
+            background-color: hsl(240, 100%, 50%);
+
+            margin-bottom: 10px;
+
+            transition: width;
+            transition-duration: 1s;
+        }
+
+        body:hover .line {
+            width: 20px;
+
+            background-color: hsl(305, 100%, 50%);
+        }
+
+        .ease {
+            transition-timing-function: ease;
+        }
+
+        .linear {
+            transition-timing-function: linear;
+        }
+        
+        .ease-in {
+            transition-timing-function: ease-in;
+        }
+        
+        .ease-out {
+            transition-timing-function: ease-out;
+        }
+        
+        .ease-in-out {
+            transition-timing-function: ease-in-out;
+        }
+
+        .cubic {
+            transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body>
+    <div class="line ease">EASE</div>
+    <div class="line linear">LINEAR</div>
+    <div class="line ease-in">EASE-IN</div>
+    <div class="line ease-out">EASE-OUT</div>
+    <div class="line ease-in-out">EASE-IN-OUT</div>
+    <div class="line cubic">CUBIC</div>
+</body>
+</html>
