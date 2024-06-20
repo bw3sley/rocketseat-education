@@ -1,0 +1,12 @@
+{
+  "name": "ignite-users",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "node --watch ./src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

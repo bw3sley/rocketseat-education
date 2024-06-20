@@ -1,0 +1,29 @@
+POST http://localhost:3333/users
+Content-Type: application/json
+
+{
+    "name": "w3sLeYY",
+    "email": "w3sLeYY@example.com"
+}
+
+###
+
+GET http://localhost:3333/users
+
+###
+
+GET http://localhost:3333/users?search=w3sleYY
+
+###
+
+PUT http://localhost:3333/users/c8ceeb35-b546-46e7-8544-bad0ec68d9eb
+Content-Type: application/json
+
+{
+    "name": "w3sLeYYYYY",
+    "email": "w3sLeYY@example.com"
+}
+
+###
+
+DELETE http://localhost:3333/users/97a45185-0de5-4136-a407-1223a1ad5553
