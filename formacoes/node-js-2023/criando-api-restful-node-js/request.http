@@ -1,0 +1,34 @@
+GET http://localhost:3333/transactions/
+Cookie: sessionId=6b3ae3e2-f32b-4060-ada3-8eddfd164f03
+
+###
+
+GET http://localhost:3333/transactions/summary
+Cookie: sessionId=6b3ae3e2-f32b-4060-ada3-8eddfd164f03
+
+###
+
+GET http://localhost:3333/transactions/82e694e2-584b-4191-bbf8-3c50ef0b8721
+Cookie: sessionId=6b3ae3e2-f32b-4060-ada3-8eddfd164f03
+
+###
+
+POST http://localhost:3333/transactions/
+Content-Type: application/json
+
+{
+    "title": "Freelance Payment",
+    "amount": 1000,
+    "type": "credit"
+}
+
+###
+
+POST http://localhost:3333/transactions/
+Content-Type: application/json
+
+{
+    "title": "Salary",
+    "amount": 5000,
+    "type": "credit"
+}
