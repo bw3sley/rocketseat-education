@@ -1,0 +1,27 @@
+POST http://localhost:3333/courses
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwOTc3YzdjOC0xZmI3LTRiNTgtYTc5NC03NGRlMjM1NmYzNzgiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc1NTQzOTQxOH0.Ykal9142Gsg8X01Mu89x6dDG8FKQAt8dd_6r5IyEZWY
+
+{
+  "title": "Curso de React",
+  "description": ""
+}
+
+###
+
+GET http://localhost:3333/courses
+
+###
+
+GET http://localhost:3333/courses/bb9d88f6-b52a-4583-af8f-7c3065999f51
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwOTc3YzdjOC0xZmI3LTRiNTgtYTc5NC03NGRlMjM1NmYzNzgiLCJyb2xlIjoibWFuYWdlciIsImlhdCI6MTc1NTQzOTQxOH0.Ykal9142Gsg8X01Mu89x6dDG8FKQAt8dd_6r5IyEZWY
+
+###
+
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "Mercia11@gmail.com",
+  "password": "123456"
+}
