@@ -33,6 +33,13 @@
 **/chroma/
 /eventos/next-level-week/nlw-ia/node/tmp/
 /eventos/next-level-week/nlw-journey/node/prisma/dev.db
+/formacoes/devops/observabilidade/data/
+/pos-graduacao-tech-developer-360/estrategia-e-inovacao/busca-semantica-classificacao-dados/busca-semantica/data-loader/mpst_full_data.csv
+/eventos/next-level-week/nlw-operator/python/recog_system/hand_landmarks_data.csv
+/cursos/next-saas-rbac/apps/api/prisma/generated/
+/cursos/aplicacao-full-stack-com-graphql/api/dev.db
+/cursos/aplicacao-full-stack-com-graphql/api/.agents/
+/cursos/aplicacao-full-stack-com-graphql/api/.claude/
 
 # Challenges already published in their own repositories
 /formacoes/react-js-2022/to-do/

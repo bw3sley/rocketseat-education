@@ -1,0 +1,8 @@
+pandas
+openai
+scikit-learn
+python-dotenv
+streamlit
+notebook
+autogenstudio==0.1.5
+autogen
