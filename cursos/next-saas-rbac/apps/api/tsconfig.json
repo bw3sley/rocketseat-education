@@ -1,0 +1,10 @@
+{
+    "extends": "@saas/tsconfig/node.json",
+    "include": ["src/**/*", "prisma/**/*", "@types/*.d.ts"],
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["./src/*"]
+        },
+    }
+}
