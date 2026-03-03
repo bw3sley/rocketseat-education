@@ -1,0 +1,99 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  color-scheme: dark;
+}
+
+body, textarea, input, button {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+body {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;  
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+form input {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #333;
+}
+
+form button {
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background-color: #333;
+  color: #fff;
+  min-height: 52px;
+}
+
+ul li span {
+  flex: 1;
+}
+
+ul li button {
+  padding: 0.25rem .5rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #ff4d4d;
+  color: #fff;
+  cursor: pointer;
+  font-size: .875rem;
+}
+
+ul li button:hover {
+  background-color: #ff1a1a;
+}
+
+ul li[data-completed="true"] {
+  background-color: #333;
+}
+
+ul li[data-completed="true"] span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+ul li[data-completed="true"] button {
+  display: none;
+}

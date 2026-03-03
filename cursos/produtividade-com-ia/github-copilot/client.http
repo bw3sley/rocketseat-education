@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:3000
+
+###
+
+# @name create_user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Wesley",
+  "email": "wesley@example.com"
+}
+
+###
+
+# @name get_all_users
+GET {{baseUrl}}/users
+
+###
+
+# @name get_user_by_id
+GET {{baseUrl}}/users/{{create_user.response.body.id}}
+
+###
+
+# @name update_user
+PUT {{baseUrl}}/users/{{create_user.response.body.id}}
+Content-Type: application/json
+
+{
+  "name": "Wesley Updated",
+  "email": "wesley.updated@example.com"
+}
+
+###
+
+# @name delete_user
+DELETE {{baseUrl}}/users/{{create_user.response.body.id}}

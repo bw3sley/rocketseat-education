@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.test
+src/infrastructure/db/database.db
+src/infrastructure/db/test.db

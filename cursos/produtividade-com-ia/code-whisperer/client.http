@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3333
+
+###
+
+# @name login
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+    "username": "bw3sley",
+    "password": "P@ssw0rd"
+}
+
+###
+
+@authToken = {{login.response.body.token}}
+
+### 
+
+# @name invalid login
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+    "username": "invalid",
+    "password": "wrong"
+}
+
+###
+
+# @name password recovery
+POST {{baseUrl}}/password/recover
+Content-Type: application/json
+
+{
+    "email": "bw3sley@example.com"
+}
