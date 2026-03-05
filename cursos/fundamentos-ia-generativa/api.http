@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:3333
+
+### ✅ Submit a POSITIVE feedback
+POST {{baseUrl}}/feedbacks
+Content-Type: application/json
+
+{
+  "content": "O serviço é ótimo e o atendimento foi excelente!"
+}
+
+###
+
+### ✅ Submit a NEGATIVE feedback
+POST {{baseUrl}}/feedbacks
+Content-Type: application/json
+
+{
+  "content": "O sistema está muito lento e apareceu um erro na tela."
+}
+
+###
+
+### ✅ Submit a NEUTRAL feedback
+POST {{baseUrl}}/feedbacks
+Content-Type: application/json
+
+{
+  "content": "Recebi meu pedido na data prevista sem problemas."
+}
+
+###
+
+### ❌ Too short — should return 400
+POST {{baseUrl}}/feedbacks
+Content-Type: application/json
+
+{
+  "content": "Ruim"
+}
+
+###
+
+### ❌ Missing content field — should return 400
+POST {{baseUrl}}/feedbacks
+Content-Type: application/json
+
+{}
+
+###
+
+### 📖 OpenAPI spec (JSON)
+GET {{baseUrl}}/documentation/json
+
+###
+
+### 🎨 Scalar UI
+GET {{baseUrl}}/reference

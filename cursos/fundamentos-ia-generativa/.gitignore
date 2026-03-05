@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# SQLite database files
+vibecheck.db
+vibecheck.db-shm
+vibecheck.db-wal
