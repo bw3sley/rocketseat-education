@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: nest-api
+
+data:
+  APP: rocketseat-app
