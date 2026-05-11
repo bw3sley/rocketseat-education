@@ -1,0 +1,172 @@
+# This is the OpenAPI specification for the Upload Widget API. It defines the endpoints, request parameters, and response formats for the API. It was used just to copy and execute at the beginning of the project, but it is not currently used in the codebase. It can be used in the future for documentation or to generate client libraries.
+
+openapi: 3.1.0
+
+info:
+  title: Upload Widget API
+  version: 1.0.0
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+
+  /uploads:
+    get:
+      summary: Get uploads
+      parameters:
+        - name: searchQuery
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter uploads by file name (ILIKE %value%)
+        - name: sortBy
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [createdAt]
+          description: Field to sort by
+        - name: sortDirection
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+          description: Sort direction
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 20
+          description: Number of items per page
+      responses:
+        '200':
+          description: List of uploads
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - uploads
+                  - total
+                properties:
+                  uploads:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Upload'
+                  total:
+                    type: integer
+
+    post:
+      summary: Upload an image
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: "Image file (max 2MB, allowed types: jpg, jpeg, png, webp)"
+      responses:
+        '201':
+          description: Upload successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - url
+                properties:
+                  url:
+                    type: string
+                    format: uri
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /uploads/exports:
+    post:
+      summary: Export uploads as CSV
+      parameters:
+        - name: searchQuery
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter uploads by file name before exporting
+      responses:
+        '200':
+          description: CSV export created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - reportUrl
+                properties:
+                  reportUrl:
+                    type: string
+                    format: uri
+
+components:
+  schemas:
+    Upload:
+      type: object
+      required:
+        - id
+        - name
+        - remoteKey
+        - remoteUrl
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        remoteKey:
+          type: string
+        remoteUrl:
+          type: string
+          format: uri
+        createdAt:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string

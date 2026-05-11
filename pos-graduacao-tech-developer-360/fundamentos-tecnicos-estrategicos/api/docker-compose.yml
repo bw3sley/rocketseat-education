@@ -1,0 +1,36 @@
+services:
+  pg:
+    image: bitnami/postgresql:latest
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRESQL_USERNAME=docker
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=upload_server
+    volumes:
+      - './docker:/docker-entrypoint-initdb.d'
+      - db:/var/lib/postgresql/data
+    # networks:
+    #   - upload-network
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - pg
+    container_name: upload-widget-api
+    ports:
+      - 3000:$PORT
+    environment:
+      - CLOUDFLARE_ACCESS_KEY_ID=$CLOUDFLARE_ACCESS_KEY_ID
+      - CLOUDFLARE_SECRET_ACCESS_KEY=$CLOUDFLARE_SECRET_ACCESS_KEY
+      - CLOUDFLARE_BUCKET=$CLOUDFLARE_BUCKET
+      - CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID
+      - CLOUDFLARE_PUBLIC_URL=$CLOUDFLARE_PUBLIC_URL
+      - DATABASE_URL=$DATABASE_URL
+    # networks:
+    #   - upload-network
+
+volumes:
+  db:
