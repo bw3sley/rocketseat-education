@@ -1,0 +1,99 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+#   AWS_S3_BUCKET_STATIC: amzn-rocketseat-bucket
+#   AWS_S3_BUCKET_CDN: amzn-rocketseat-bucket-cdn
+#   SOURCE_DIST: ./dist
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        id: setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Setup pnpm
+        id: setup-pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install Vercel
+        id: install-vercel
+        run: |
+          npm install -g vercel@latest
+      
+      - name: Pull Vercel config
+        id: pull-vercel-config
+        run: |
+          vercel pull --yes --environment=preview --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Build app
+        id: build-app
+        run: |
+          vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Deploy app
+        id: deploy-app
+        run: |
+          vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"  
+
+      # - name: Install dependencies
+      #   id: install-dependencies
+      #   run: |
+      #     pnpm install
+
+      # - name: Build app
+      #   id: build
+      #   run: | 
+      #     pnpm run build
+
+      # - name: Setup AWS credentials
+      #   id: setup-aws-credentials
+      #   uses: aws-actions/configure-aws-credentials@v6
+      #   with:
+      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      #     aws-region: ${{ vars.AWS_REGION }}
+
+      # - name: Deploy to S3
+      #   id: deploy
+      #   uses: aws-actions/s3-sync@v1
+      #   with:
+      #     source: dist
+      #     dest: ${{ vars.S3_BUCKET_NAME }}
+          
+      # - name: Sync files to S3 (static)
+      #   id: sync-files-to-s3-static
+      #   run: |
+      #     aws s3 sync ${{ env.SOURCE_DIST }} \
+      #     s3://${{ env.AWS_S3_BUCKET_STATIC }}/ --delete --exclude '.*git*'
+
+      # - name: Sync files to S3 (cdn)
+      #   id: sync-files-to-s3-cdn
+      #   run: |
+      #     aws s3 sync ${{ env.SOURCE_DIST }} \
+      #     s3://${{ env.AWS_S3_BUCKET_CDN }}/ --delete --exclude '.*git*'
+
+      # - name: Invalite CDN cache
+      #   id: invalidate-cdn-cache
+      #   run: |
+      #     aws cloudfront create-invalidation \
+      #       --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} \
+      #       --paths "/index.html"
