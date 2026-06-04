@@ -1,0 +1,52 @@
+### Create a task
+POST http://localhost:3333/tasks
+Content-Type: application/json
+
+{
+  "title": "My first task",
+  "description": "This is a test task"
+}
+
+### List all tasks
+GET http://localhost:3333/tasks
+
+### Get task by ID
+GET http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+
+### Update task
+PUT http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+Content-Type: application/json
+
+{
+  "title": "Updated title",
+  "description": "Updated description",
+  "completed_at": null
+}
+
+### Patch task title
+PATCH http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+Content-Type: application/json
+
+{
+  "title": "Partially updated title"
+}
+
+### Complete a task
+PATCH http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+Content-Type: application/json
+
+{
+  "completed_at": "2026-06-04T12:00:00.000Z"
+}
+
+### Un-complete a task
+PATCH http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+Content-Type: application/json
+
+{
+  "completed_at": null
+}
+
+### Delete a task
+DELETE http://localhost:3333/tasks/a23560f7-2861-4439-bb91-5ce1d5752efe
+ 
