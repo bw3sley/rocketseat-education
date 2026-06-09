@@ -1,0 +1,73 @@
+@baseURL = http://localhost:3333
+
+### API route example - text
+POST {{baseURL}}/generate
+Content-Type: application/json
+
+{
+  "prompt": "Write a short welcome message for Node.js students.",
+  "response_type": "text"
+}
+
+### API route example - json
+POST {{baseURL}}/generate
+Content-Type: application/json
+
+{
+  "prompt": "Return a JSON object with title and description for a Node.js study plan.",
+  "response_type": "json"
+}
+
+### API route example - structured_schema
+POST {{baseURL}}/generate
+Content-Type: application/json
+
+{
+  "prompt": "What is the capital of France and what is its population?",
+  "response_type": "structured_schema"
+}
+
+### API route example - function_calling
+POST {{baseURL}}/generate
+Content-Type: application/json
+
+{
+  "prompt": "List three products that are currently in stock.",
+  "response_type": "function_calling"
+}
+
+### Generate embeddings for a single input
+POST {{baseURL}}/embeddings
+Content-Type: application/json
+
+{
+  "input": "Ergonomic keyboard for programming"
+}
+
+### Process and store embeddings for all products in database
+POST {{baseURL}}/process-embeddings
+Content-Type: application/json
+
+### Search products by cart description using semantic similarity
+POST {{baseURL}}/cart
+Content-Type: application/json
+
+{
+  "input": "I need a comfortable setup for working from home with a good monitor and chair"
+}
+
+### Generate cart recommendations using response route
+POST {{baseURL}}/response
+Content-Type: application/json
+
+{
+  "input": "I need a comfortable setup for working from home with a good monitor and chair"
+}
+
+### Upload file for vector store processing
+POST {{baseURL}}/upload-file
+Content-Type: application/json
+
+### Create vector store for product embeddings
+POST {{baseURL}}/vector-store
+Content-Type: application/json
