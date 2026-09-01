@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 0.75rem;
+}
+
+:root {
+  --background: oklch(97% 0.004 260);
+  --foreground: oklch(20% 0.02 260);
+
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(20% 0.02 260);
+
+  --surface: oklch(99% 0.003 260);
+
+  --border: oklch(0% 0 0 / 9%);
+  --input: oklch(96% 0.004 260);
+
+  --muted: oklch(96% 0.004 260);
+  --muted-foreground: oklch(46% 0.02 260);
+
+  --primary: oklch(56% 0.17 275);
+  --primary-foreground: oklch(100% 0 0);
+  --primary-2: oklch(58% 0.13 200);
+
+  --accent: oklch(93% 0.03 275);
+  --accent-foreground: oklch(30% 0.1 275);
+
+  --destructive: oklch(55% 0.18 25);
+  --destructive-foreground: oklch(100% 0 0);
+
+  --ring: oklch(56% 0.17 275);
+
+  --shimmer-from: oklch(0% 0 0 / 5%);
+  --shimmer-to: oklch(0% 0 0 / 11%);
+  --dot: oklch(0% 0 0 / 4.5%);
+}
+
+.dark {
+  --background: oklch(15% 0.02 260);
+  --foreground: oklch(96% 0.005 260);
+
+  --card: oklch(21% 0.02 260);
+  --card-foreground: oklch(96% 0.005 260);
+
+  --surface: oklch(18% 0.02 260);
+
+  --border: oklch(100% 0 0 / 10%);
+  --input: oklch(20% 0.02 260);
+
+  --muted: oklch(18% 0.02 260);
+  --muted-foreground: oklch(68% 0.015 260);
+
+  --primary: oklch(68% 0.17 275);
+  --primary-foreground: oklch(12% 0.01 275);
+  --primary-2: oklch(75% 0.13 200);
+
+  --accent: oklch(30% 0.06 275);
+  --accent-foreground: oklch(85% 0.08 275);
+
+  --destructive: oklch(65% 0.18 25);
+  --destructive-foreground: oklch(12% 0.01 275);
+
+  --ring: oklch(68% 0.17 275);
+
+  --shimmer-from: oklch(100% 0 0 / 6%);
+  --shimmer-to: oklch(100% 0 0 / 14%);
+  --dot: oklch(100% 0 0 / 4.5%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-surface: var(--surface);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-2: var(--primary-2);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: theme(spacing.6) theme(spacing.6);
+  }
+
+  .bg-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--shimmer-from) 25%,
+      var(--shimmer-to) 50%,
+      var(--shimmer-from) 75%
+    );
+    background-size: 400px 100%;
+    animation: shimmer 1.3s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: oklch(65% 0.15 275 / 35%);
+}
