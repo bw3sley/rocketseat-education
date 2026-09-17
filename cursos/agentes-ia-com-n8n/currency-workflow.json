@@ -1,0 +1,121 @@
+{
+  "name": "currency-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "55d9d112-e144-4234-94e2-4d20cf404a9e",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6e29ea04-de27-45d8-939a-05a1297d69f9",
+      "name": "Webhook",
+      "webhookId": "55d9d112-e144-4234-94e2-4d20cf404a9e"
+    },
+    {
+      "parameters": {
+        "url": "=https://economia.awesomeapi.com.br/json/last/{{ $json.currency }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "6f646b91-e0e0-419b-b960-2c9fe09d002d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3034f71b-e2cc-49a8-abf4-6d1175c66f85",
+              "name": "currency",
+              "value": "={{ $json.body.currency }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "36c3895e-37fb-4c37-a9a4-c976bcfb96ec",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        656,
+        0
+      ],
+      "id": "21d0334d-1e45-4f5d-be22-de36260204c6",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2e22fbab-ffaf-473d-8326-5aa122999a47",
+  "meta": {
+    "instanceId": "14188940a63b6c477a1398b605371319797b0d1cd86945ce0690c124d333997e"
+  },
+  "nodeGroups": [],
+  "id": "7akWrHcV3JAxtRmR",
+  "tags": []
+}

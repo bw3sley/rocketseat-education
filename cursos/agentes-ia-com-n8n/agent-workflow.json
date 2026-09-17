@@ -1,0 +1,165 @@
+{
+  "name": "agent-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are a helpful assistant, specialized in currency conversion.\n\nWhen the user ask for a currency quota, use the the \"currency-quota\" tool."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        640,
+        112
+      ],
+      "id": "3f4fbe6d-af70-437a-be63-0bc465112f9b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        112
+      ],
+      "id": "21b496bb-9dbb-409e-945a-77b34f150f50",
+      "name": "When chat message received",
+      "webhookId": "05d1828b-85ad-4e39-9ad0-f007a0707fd2",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "list",
+          "cachedResultName": "gpt-3.5-turbo"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        336
+      ],
+      "id": "37cf8511-eb12-4267-a7c6-8d364c4c60d5",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "wUyLQ7FqVQkyvk07",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        704,
+        336
+      ],
+      "id": "59d3c385-8811-4ad3-9670-32747d460aeb",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "content": "Never use the simple memory in production environment.",
+        "height": 128,
+        "width": 224,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1008,
+        384
+      ],
+      "typeVersion": 1,
+      "id": "4e71a9f6-d602-41f9-965a-ef3af0ead7f3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Make a request to get the currency quote, when the user asks for the value",
+        "url": "=https://economia.awesomeapi.com.br/json/last/{{ $fromAI('currency', 'Currency pair to retrieve in the format BASE-QUOTE. Examples: USD-BRL for the US dollar quoted in Brazilian reais; EUR-BRL for the euro quoted in Brazilian reais.', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        832,
+        336
+      ],
+      "id": "335263ef-8d7e-4a76-9bb5-af271e65715f",
+      "name": "currency-quota"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "currency-quota": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "541a62cb-a4a1-47ae-aae9-90bf5b2d4c0a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "14188940a63b6c477a1398b605371319797b0d1cd86945ce0690c124d333997e"
+  },
+  "nodeGroups": [],
+  "id": "6l5HgENIvSqOQEee",
+  "tags": []
+}

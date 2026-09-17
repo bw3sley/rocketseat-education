@@ -1,0 +1,353 @@
+{
+  "name": "scheduler-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        112
+      ],
+      "id": "53ee5ab6-7fee-4f12-a746-62c2b63b8e11",
+      "name": "When chat message received",
+      "webhookId": "9b192839-74e6-4d90-82ba-6dff015edb2c"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Você é um agente responsável por manipular o Google Calendário. Você está conectado à um servidor MCP.\n\nSempre antes de utilizar as ferramentas de criar, reagendar ou cancelar eventos, utilize a ferramenta de listagem de eventos para verificar a disponibilidade do horário solicitado.\n\n—-\n\nData atual: {{ $now.setZone('America/Sao_Paulo’) }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "99db8ef8-d41e-45be-9785-9f89d61ec280",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        224
+      ],
+      "id": "58253ebb-f3c8-421a-a23d-9a0be432c592",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "wUyLQ7FqVQkyvk07",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        224
+      ],
+      "id": "a83a8ff1-58f9-4f6c-9811-aaf73d2194ac",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://localhost:5678/mcp/d4045620-a1c4-419e-b732-5aebdfd84267",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        224
+      ],
+      "id": "f212473c-f6a1-4211-942f-312e3206a2ea",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "path": "d4045620-a1c4-419e-b732-5aebdfd84267"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        192,
+        544
+      ],
+      "id": "fd81d5e7-d6a7-49a2-9e6e-f5db993d4901",
+      "name": "MCP Server Trigger",
+      "webhookId": "d4045620-a1c4-419e-b732-5aebdfd84267"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "=tool_name: create_google_calendar_event\n\ndescription: Cria um evento no Google Calendar com base nas informações fornecidas, incluíndo título, data, horário e participante. Antes de utilizar esta ferramenta, obrigatoriamente chame a ferramenta `list_google_calendar_events` para verificar se o horário desejado está livre.\n\nparameters:\n- summary (string): Título do evento\n- description (string, opcional): Descrição detalhada do evento\n- start_datetime (string, formato ISO 8601): Data e hora de início do evento. Exemplo: `2025-05-20T20:00:00-03:00`\n- end_datetime (string, formato ISO 8601): Data e hora de término do evento. Exemplo: `2025-05-20T20:30:00-03:00`\n- attendee: E-mail do participante\n\noutput:\n- event_id (string): ID do evento criado\n- html_link (string): Link do evento criado no Google Calendar",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('attendees0_Attendees', ``, 'string') }}"
+          ],
+          "conferenceDataUi": {
+            "conferenceDataValues": {}
+          },
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        768
+      ],
+      "id": "116ded16-36a6-47d4-a528-a3ec70acf474",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "9kRnjqxqXZdUx1Jv",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "=tool_name: list_google_calendar_events\n\ndescription: Lista todos os eventos já existentes no Google Calendar dentro de um intervalo de tempo definido. Essa ferramenta deve ser usada antes de criar qualquer evento para garantir que o horário desejado esteja disponível.\n\nparameters:\n- start_datetime (string, formato ISO 8601): Data e hora de início do intervalo de busca. Exemplo: `2025-05-20T00:00:00-03:00`\n- end_datetime (string, formato ISO 8601): Data e hora de fim intervalo de busca. Exemplo: `2025-05-20T23:59:59-03:00`\n- attendee: E-mail do participante\n\noutput:\n- event_id (string): ID do evento criado\n- html_link (string): Link do evento criado no Google Calendar",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "returnAll": true,
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        128,
+        768
+      ],
+      "id": "61e43089-c95e-4f1c-b9e8-9560c3729d16",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "9kRnjqxqXZdUx1Jv",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "tool_name: delete_google_calendar_event\n\ndescription: Remove um evento do Google Calendar com base no seu `event_id`. Antes de usar essa ferramenta, obrigatoriamente utilize a ferramenta `list_google_calendar_events` para localizar o evento correto, filtrando intervalo de tempo. Solicite o email do participante que agendou o evento antes de cancelá-lo para garantir que não é outra pessoa buscando cancelar o evento.\n\nparameters:\n- event_id (string): ID do evento que será deletado. Obrigatório.",
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        768
+      ],
+      "id": "0c2ca6c7-4608-4c70-a6d0-eaba0dcc5e3e",
+      "name": "Delete an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "9kRnjqxqXZdUx1Jv",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "=tool_name: reschedule_google_calendar_event\n\ndescription: Reagenda um evento existente no Google Calendar para um novo horário, com base no seu `event_id`. Obrigatoriamente utilize a ferramenta `list_google_calendar_events` antes, filtrando os eventos pelo e-mail do lead e intervalo de tempo para localizar o `event_id` correto.\n\nparameters:\n- event_id (string): ID do evento que será reagendado. Obrigatório.\n- new_start_datetime (stringm formato ISO 8601): Nova data e hora do início do evento. Exemplo: `2025-05-20T16:00:00-03:00`.\n- new_end_datetime (stringm formato ISO 8601): Nova data e hora do término do evento. Exemplo: `2025-05-20T16:30:00-03:00`.",
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "updateFields": {
+          "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+          "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        768
+      ],
+      "id": "15b96c82-d913-4abc-b1b0-9f2f206f2048",
+      "name": "Update an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "9kRnjqxqXZdUx1Jv",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        768
+      ],
+      "id": "a068de2d-101a-4255-8e43-33ab9419f6f7",
+      "name": "Think"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d0c36708-f822-49c5-99de-6fdff16164da",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "14188940a63b6c477a1398b605371319797b0d1cd86945ce0690c124d333997e"
+  },
+  "nodeGroups": [],
+  "id": "BIidlvQHeeygFZVr",
+  "tags": []
+}
