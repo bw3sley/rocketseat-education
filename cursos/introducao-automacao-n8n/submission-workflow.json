@@ -1,0 +1,146 @@
+{
+  "name": "submission-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contact us",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What's your name?",
+              "placeholder": "Fill with your name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What's your phone number?",
+              "placeholder": "(99) 9 9999-9999",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your better e-mail",
+              "fieldType": "email",
+              "placeholder": "better@email.com",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Submit"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "17b1812c-c84c-49ac-9198-544afadea288",
+      "name": "On form submission",
+      "webhookId": "12919d55-97c3-47b5-8ab7-91e2ffd8b06e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "14bf1c1b-ddc5-4e37-9ef3-5e5f4defcd6f",
+              "name": "name",
+              "value": "={{ $json['What\\'s your name?']\n    .trim()\n    .replace(/[^a-zA-ZÀ-ÿ\\s]/g, \"\")\n    .toLowerCase()\n    .split(\" \")\n    .filter(p => p !== \"\")\n    .map(p => p.charAt(0).toUpperCase() + p.slice(1))\n    .join(\" \")\n}}",
+              "type": "string"
+            },
+            {
+              "id": "f294fefb-b67d-4f4e-891d-d7a5fc2ffbbc",
+              "name": "phone",
+              "value": "={{\n  (() => {\n    const raw = $json['What\\'s your phone number?']; // Pega o telefone original\n    const numeros = raw.replace(/\\D/g, \"\"); // Remove tudo que não for número (parênteses, espaço, traço)\n\n    const ddd = numeros.slice(0, 2); // Pega os dois primeiros dígitos como DDD\n    const parte1 = numeros.slice(2, 7); // Pega os 4 primeiros dígitos do número (com ou sem 9)\n    const parte2 = numeros.slice(7, 11); // Pega os últimos 4 dígitos do número\n\n    return `+55${ddd}${parte1}${parte2}`; // Monta o telefone no padrão: +55DDDxxxxxxxx\n  })()\n}}",
+              "type": "string"
+            },
+            {
+              "id": "02112bf5-ba1e-4b96-91b9-c8e8b79c840e",
+              "name": "email",
+              "value": "={{\n  $json['Your better e-mail']\n    .trim()\n    .toLowerCase()\n    .replace(/[^\\w@._+-]+/g, \"\")\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fb80ae2a-83c4-496b-992e-a8d6462f4b47",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "d2ed682c-9242-4ab2-bafe-0b0fde4c6eb0",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SxWFaMmCI9URFVSt",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "271011e4-c041-4428-a180-d84934c1b372",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "14188940a63b6c477a1398b605371319797b0d1cd86945ce0690c124d333997e"
+  },
+  "nodeGroups": [],
+  "id": "jXvyBUXIvOVaz0mu",
+  "tags": []
+}

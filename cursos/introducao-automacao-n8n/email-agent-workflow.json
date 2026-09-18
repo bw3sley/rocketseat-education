@@ -1,0 +1,398 @@
+{
+  "name": "email-agent-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        -48
+      ],
+      "id": "9b5adbf4-dc98-4af6-ae0a-c91cc5ef09c9",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QgzXdAF8c7jMVfxd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27a77073-c618-422e-80e5-64f0b015f96a",
+              "name": "text",
+              "value": "={{ $json.snippet }}",
+              "type": "string"
+            },
+            {
+              "id": "9914092e-5351-451c-b4d3-a763d3c24f46",
+              "name": "email",
+              "value": "={{ $json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "bb78b0a3-0c67-4789-a5cf-13d1a59442e1",
+              "name": "subject",
+              "value": "={{ $json.Subject }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        48
+      ],
+      "id": "95eb58c7-b037-475d-baa4-ae73a8ca5cf8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=# Task:\n\nYou are a helpful e-mail reply assistant. You must reply this e-mail content: {{ $json.text }}\n\n# Rules:\n\n- Do not enter more context in any reply. Answer as you were in a chat.\n- Answer only  with a directly reply, don't add text formats \n\nThe e-mail subject: {{ $json.subject }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        48
+      ],
+      "id": "8b6144ab-6a62-41e1-92f9-b57a4118a878",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "wUyLQ7FqVQkyvk07",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "iqxaty.v@gmail.com",
+        "subject": "Approval required",
+        "message": "=You must read and validate with this e-mail answer is right and a good fit.\n\nHere's the content:\n\n {{ $json.output[0].content[0].text }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        48
+      ],
+      "id": "8a3ef308-1797-40e6-8261-1cadb028543c",
+      "name": "Send message and wait for response",
+      "webhookId": "a8ae6c1c-57e7-4679-9bd8-e83138cd0217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QgzXdAF8c7jMVfxd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "207fe9ab-c4a3-490e-a7ad-272c0cbaa371",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        48
+      ],
+      "id": "9cbdd7a0-591c-44aa-b713-20f6bf413545",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "E-mail response",
+        "emailType": "text",
+        "message": "={{ $('OpenAI').item.json.message.content }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1536,
+        -48
+      ],
+      "id": "84499b80-6865-4942-82cf-71ba11386877",
+      "name": "Send a message",
+      "webhookId": "78d8a145-90ed-4d45-89a8-f0afeff1c688",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QgzXdAF8c7jMVfxd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "={{ $('OpenAI').item.json.message.content }}\n\nThis message above will be sent as a reply for an e-mail, but it was declined by the owner. Your job is to write a better similar answer. It'll be sent in place of the refused reply."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1472,
+        144
+      ],
+      "id": "691bff86-e0ff-45a9-b056-a1c6fb946b61",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "wUyLQ7FqVQkyvk07",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.email }}",
+        "subject": "E-mail response",
+        "emailType": "text",
+        "message": "={{ $('OpenAI1').item.json.message.content }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1824,
+        144
+      ],
+      "id": "49c7d51d-20f2-4cdf-947c-0aa7e0ff9de6",
+      "name": "Send a message1",
+      "webhookId": "78d8a145-90ed-4d45-89a8-f0afeff1c688",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "QgzXdAF8c7jMVfxd",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "30282807-b68f-4379-8ac9-a856153398bf",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "bw3sley@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        -48
+      ],
+      "id": "1cf7cc4b-b7d2-4e0e-859f-94af61001d4b",
+      "name": "If1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "6adcf3f6-e529-42bc-8612-928700b229b1",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "48ad7c29-6ed7-4d60-94d9-cfa25f98ba89",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "14188940a63b6c477a1398b605371319797b0d1cd86945ce0690c124d333997e"
+  },
+  "nodeGroups": [],
+  "id": "WxKoj4RbiAxwEWfR",
+  "tags": []
+}
