@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:3000
+
+### OpenAPI specification
+GET {{baseUrl}}/docs/json
+
+### Classify an image with KNN
+POST {{baseUrl}}/classify
+Content-Type: application/json
+
+{
+  "method": "knn",
+  "imageUrl": "https://images.unsplash.com/photo-1573865526739-10659fec78a5"
+}
+
+### Classify an image with the LLM
+POST {{baseUrl}}/classify
+Content-Type: application/json
+
+{
+  "method": "llm",
+  "imageUrl": "https://images.unsplash.com/photo-1573865526739-10659fec78a5"
+}

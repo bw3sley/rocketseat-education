@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0e0d0b;
+  --color-ink: #f2ece2;
+  --color-muted: #a39b8f;
+  --color-muted-dim: #6f685e;
+  --color-card: #161411;
+  --color-accent: oklch(0.76 0.15 60);
+  --color-accent-hover: oklch(0.82 0.13 65);
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(242, 170, 90, 0.1), transparent 70%);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+textarea::placeholder {
+  color: var(--color-muted-dim);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-canvas);
+}
