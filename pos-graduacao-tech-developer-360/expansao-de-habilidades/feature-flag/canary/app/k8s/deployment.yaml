@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+
+metadata:
+  name: app
+
+spec:
+  replicas: 3
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+        - name: app
+          image: bw3sley/nest-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+  strategy:
+      # blueGreen:
+      #   autoPromotionEnabled: false
+      #   activeService: app-svc
+      #   previewService: app-preview
+      canary:
+        steps:
+          - setWeight: 20
+          - pause: {}
+          - setWeight: 30
+          - pause: { duration: 60 }
+          - setWeight: 60
+          - pause: { duration: 60 }
+          - setWeight: 80
+          - pause: { duration: 60 }
